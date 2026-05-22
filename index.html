@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoCycle Kenya | Smart Waste Management</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --primary: #1b5e20;
+      --secondary: #2e7d32;
+      --light: #e8f5e9;
+      --white: #ffffff;
+      --dark: #1a1a1a;
+      --gray: #666;
+      --shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 8%;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--secondary);
+    }
+
+    .menu-btn {
+      display: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+      url('https://images.unsplash.com/photo-1492496913980-501348b61469?q=80&w=1200&auto=format&fit=crop') center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      padding: 2rem;
+    }
+
+    .hero-content h1 {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      animation: fadeIn 1s ease;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: auto;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 35px;
+      background: var(--secondary);
+      color: white;
+      text-decoration: none;
+      border-radius: 40px;
+      transition: 0.3s;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.8rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .section-title p {
+      color: var(--gray);
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .about-grid,
+    .tips-grid,
+    .stats-grid,
+    .waste-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .card p {
+      color: var(--gray);
+    }
+
+    .stats {
+      background: var(--light);
+    }
+
+    .stat-card {
+      text-align: center;
+      padding: 2rem;
+      background: white;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card h3 {
+      font-size: 3rem;
+      color: var(--secondary);
+    }
+
+    .recycle-game {
+      text-align: center;
+      background: #f7fff7;
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: var(--shadow);
+    }
+
+    .waste-item {
+      display: inline-block;
+      padding: 15px 25px;
+      margin: 10px;
+      background: var(--secondary);
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .waste-item:hover {
+      background: var(--primary);
+    }
+
+    #game-result {
+      margin-top: 2rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .contact {
+      background: var(--light);
+    }
+
+    form {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 3rem;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .input-group {
+      margin-bottom: 1.5rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    textarea {
+      resize: none;
+      height: 150px;
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .scroll-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--secondary);
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      font-size: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.3s;
+    }
+
+    .scroll-top.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media(max-width: 768px) {
+      .nav-links {
+        position: absolute;
+        top: 80px;
+        right: -100%;
+        background: white;
+        width: 250px;
+        flex-direction: column;
+        padding: 2rem;
+        box-shadow: var(--shadow);
+        transition: 0.4s;
+      }
+
+      .nav-links.active {
+        right: 0;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">EcoCycle Kenya ♻️</div>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#waste">Waste Types</a></li>
+        <li><a href="#tips">Tips</a></li>
+        <li><a href="#game">Recycle Game</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="menu-btn" id="menuBtn">☰</div>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Save The Earth Through Smart Waste Management</h1>
+      <p>
+        Waste pollution is destroying our environment. Learn how recycling,
+        reducing waste, and proper disposal can protect Kenya and our future.
+      </p>
+      <a href="#about" class="btn">Learn More</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-title">
+      <h2>Why Waste Management Matters</h2>
+      <p>
+        Poor waste disposal causes flooding, pollution, diseases, and climate
+        change. Together we can build cleaner and greener communities.
+      </p>
+    </div>
+
+    <div class="about-grid">
+      <div class="card">
+        <h3>🌍 Protect Nature</h3>
+        <p>
+          Proper waste disposal reduces pollution in rivers, forests, and oceans.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>♻️ Encourage Recycling</h3>
+        <p>
+          Recycling saves energy, reduces landfill waste, and conserves natural resources.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>💧 Cleaner Communities</h3>
+        <p>
+          Waste management keeps neighborhoods cleaner and helps prevent disease outbreaks.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="section-title">
+      <h2>Climate Impact Statistics</h2>
+      <p>Small actions create huge environmental change.</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3 id="trees">0</h3>
+        <p>Trees Saved Through Recycling</p>
+      </div>
+
+      <div class="stat-card">
+        <h3 id="plastic">0</h3>
+        <p>Plastic Bottles Recycled</p>
+      </div>
+
+      <div class="stat-card">
+        <h3 id="wasteSaved">0</h3>
+        <p>KGs of Waste Reduced</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="waste">
+    <div class="section-title">
+      <h2>Types of Waste</h2>
+      <p>Understanding waste helps us manage it better.</p>
+    </div>
+
+    <div class="waste-grid">
+      <div class="card">
+        <h3>🟢 Organic Waste</h3>
+        <p>Food leftovers, leaves, and biodegradable materials.</p>
+      </div>
+
+      <div class="card">
+        <h3>🔵 Recyclable Waste</h3>
+        <p>Plastic bottles, glass, paper, and metal cans.</p>
+      </div>
+
+      <div class="card">
+        <h3>🔴 Hazardous Waste</h3>
+        <p>Batteries, chemicals, medical waste, and electronics.</p>
+      </div>
+
+      <div class="card">
+        <h3>⚫ General Waste</h3>
+        <p>Non-recyclable items that require proper disposal.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="tips">
+    <div class="section-title">
+      <h2>Smart Waste Management Tips</h2>
+      <p>Simple daily actions can make a massive difference.</p>
+    </div>
+
+    <div class="tips-grid">
+      <div class="card">
+        <h3>🚯 Reduce Plastic</h3>
+        <p>Carry reusable bags and bottles instead of single-use plastics.</p>
+      </div>
+
+      <div class="card">
+        <h3>♻️ Separate Waste</h3>
+        <p>Sort organic, recyclable, and hazardous waste properly.</p>
+      </div>
+
+      <div class="card">
+        <h3>🌱 Compost Organic Waste</h3>
+        <p>Turn food scraps into natural fertilizer for plants.</p>
+      </div>
+
+      <div class="card">
+        <h3>🧹 Join Cleanups</h3>
+        <p>Participate in community cleanups and awareness campaigns.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="game">
+    <div class="section-title">
+      <h2>Mini Recycling Game</h2>
+      <p>Click an item and learn how to dispose of it correctly.</p>
+    </div>
+
+    <div class="recycle-game">
+      <div class="waste-item" onclick="showTip('plastic')">Plastic Bottle</div>
+      <div class="waste-item" onclick="showTip('banana')">Banana Peels</div>
+      <div class="waste-item" onclick="showTip('battery')">Battery</div>
+      <div class="waste-item" onclick="showTip('paper')">Paper</div>
+
+      <div id="game-result"></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="section-title">
+      <h2>Join The Movement</h2>
+      <p>Send us your ideas or volunteer for environmental activities.</p>
+    </div>
+
+    <form id="contactForm">
+      <div class="input-group">
+        <input type="text" id="name" placeholder="Your Name" required>
+      </div>
+
+      <div class="input-group">
+        <input type="email" id="email" placeholder="Your Email" required>
+      </div>
+
+      <div class="input-group">
+        <textarea id="message" placeholder="Your Message"></textarea>
+      </div>
+
+      <button class="btn" type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2026 EcoCycle Kenya | Together For A Cleaner Future 🌍</p>
+  </footer>
+
+  <div class="scroll-top" id="scrollTop">↑</div>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    function showTip(item) {
+      const result = document.getElementById('game-result');
+
+      if(item === 'plastic') {
+        result.innerHTML = '♻️ Plastic bottles should be cleaned and recycled.';
+      }
+      else if(item === 'banana') {
+        result.innerHTML = '🌱 Banana peels can be composted into fertilizer.';
+      }
+      else if(item === 'battery') {
+        result.innerHTML = '⚠️ Batteries are hazardous waste and need special disposal.';
+      }
+      else if(item === 'paper') {
+        result.innerHTML = '📄 Paper can be recycled into new products.';
+      }
+    }
+
+    const scrollTop = document.getElementById('scrollTop');
+
+    window.addEventListener('scroll', () => {
+      if(window.scrollY > 300) {
+        scrollTop.classList.add('active');
+      } else {
+        scrollTop.classList.remove('active');
+      }
+    });
+
+    scrollTop.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+    function animateValue(id, start, end, duration) {
+      let current = start;
+      const range = end - start;
+      const increment = end > start ? 1 : -1;
+      const stepTime = Math.abs(Math.floor(duration / range));
+      const obj = document.getElementById(id);
+
+      const timer = setInterval(() => {
+        current += increment;
+        obj.textContent = current + '+';
+
+        if(current == end) {
+          clearInterval(timer);
+        }
+      }, stepTime);
+    }
+
+    animateValue('trees', 0, 500, 2000);
+    animateValue('plastic', 0, 1200, 2000);
+    animateValue('wasteSaved', 0, 850, 2000);
+
+    const form = document.getElementById('contactForm');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('🌍 Thank you for joining the EcoCycle Kenya movement!');
+      form.reset();
+    });
+  </script>
+
+  <!-- EXTRA EDUCATION SECTION -->
+  <section class="education-section" id="education">
+    <div class="container">
+      <h2 class="section-title">Why Waste Management Matters</h2>
+
+      <div class="education-grid">
+        <div class="education-card">
+          <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=1200&auto=format&fit=crop" alt="Plastic Pollution">
+          <h3>Plastic Pollution</h3>
+          <p>
+            Millions of plastic bottles and bags end up in rivers and oceans every year.
+            Poor waste disposal blocks drainage systems, increases flooding, and harms marine life.
+            Recycling and reducing single-use plastics can greatly reduce environmental damage.
+          </p>
+        </div>
+
+        <div class="education-card">
+          <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?q=80&w=1200&auto=format&fit=crop" alt="Recycling Bins">
+          <h3>Importance of Recycling</h3>
+          <p>
+            Recycling helps save natural resources, reduces landfill waste, and lowers pollution.
+            Materials like paper, glass, plastic, and metal can be reused to create new products.
+            Communities that recycle effectively help fight climate change.
+          </p>
+        </div>
+
+        <div class="education-card">
+          <img src="https://images.unsplash.com/photo-1492496913980-501348b61469?q=80&w=1200&auto=format&fit=crop" alt="Tree Planting">
+          <h3>Protecting Nature</h3>
+          <p>
+            Waste dumped in forests, roadsides, and water sources damages ecosystems and wildlife.
+            Proper waste management keeps communities healthy and protects future generations.
+            Planting trees and keeping surroundings clean creates a greener environment.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAILY TIPS -->
+  <section class="tips-section">
+    <div class="container">
+      <h2 class="section-title">Daily Eco Tips</h2>
+
+      <div class="tips-grid">
+        <div class="tip-box">♻️ Separate biodegradable and non-biodegradable waste.</div>
+        <div class="tip-box">🛍️ Carry reusable shopping bags.</div>
+        <div class="tip-box">💧 Avoid pouring chemicals into drains.</div>
+        <div class="tip-box">🌱 Compost food waste for gardening.</div>
+        <div class="tip-box">🚯 Dispose waste in designated bins.</div>
+        <div class="tip-box">🌍 Join local cleanup activities.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXTRA CSS -->
+  <style>
+    .education-section,
+    .tips-section {
+      padding: 80px 10%;
+      background: #f4fff4;
+    }
+
+    .education-grid,
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .education-card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: 0.4s;
+    }
+
+    .education-card:hover {
+      transform: translateY(-10px);
+    }
+
+    .education-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .education-card h3 {
+      padding: 15px;
+      color: #1f7a1f;
+    }
+
+    .education-card p {
+      padding: 0 15px 20px;
+      color: #444;
+      line-height: 1.7;
+    }
+
+    .tip-box {
+      background: white;
+      padding: 25px;
+      border-left: 5px solid green;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .tip-box:hover {
+      transform: scale(1.03);
+    }
+  </style>
+
+</body>
+</html>
